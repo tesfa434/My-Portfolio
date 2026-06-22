@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesfa Alemnew | Full Stack Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+         
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fcfbfe;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            padding-bottom: 60px; /* 💡 ፉተሩ ሁልጊዜ ከታች ስለሚኖር የይዘት መደራረብ እንዳይኖር */
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 10%;
+            background-color: rgba(252, 251, 254, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: #9b5de5;
+        }
+
+        .section-padding {
+            padding: 100px 10%;
+        }
+
+        .section-title-wrap {
+            margin-bottom: 50px;
+            border-left: 5px solid #9b5de5;
+            padding-left: 15px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        /* HERO SECTION */
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 140px 10% 80px 10%;
+            min-height: 100vh;
+        }
+
+        .hero-image-side {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-image {
+            width: 380px;
+            height: 460px;
+            object-fit: cover;
+            border-radius: 0 0 200px 200px;
+            z-index: 2;
+            box-shadow: 0 20px 40px rgba(155, 93, 229, 0.15);
+        }
+
+        .hero-text-side {
+            flex: 1;
+            padding-left: 50px;
+        }
+
+        .greeting {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            color: #1a1a1a;
+            line-height: 1;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .greeting::before {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 30px;
+            background-color: #f0c3fc;
+            z-index: -1;
+            top: 35px;
+            left: -5px;
+            transform: rotate(-3deg);
+            border-radius: 4px;
+        }
+
+        .intro-text {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: #9b5de5;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-outline {
+            padding: 12px 30px;
+            border: 2px solid #9b5de5;
+            color: #9b5de5;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn:hover { background-color: #8338ec; }
+        .btn-outline:hover { background-color: #9b5de5; color: white; }
+
+        /* ABOUT SECTION */
+        .about-content {
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 800px;
+            color: #444;
+        }
+
+        /* TECHNICAL EXPERTISE */
+        .grid-section {
+            background-color: #f7f2fd;
+            color: #1a1a1a;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .light-card {
+            flex: 1;
+            background-color: #ffffff;
+            border: 1px solid #eaddf7;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(155, 93, 229, 0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .light-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(155, 93, 229, 0.08);
+        }
+
+        .light-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #8338ec;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .light-card p {
+            color: #555555;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: #f1e7fe;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #6f2dbd;
+            font-weight: 500;
+        }
+
+        /* PHILOSOPHY SECTION */
+        .philosophy-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .philosophy-text {
+            flex: 1.2;
+        }
+
+        .philosophy-text p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .quote-box {
+            background-color: #f3ebff;
+            border-left: 4px solid #9b5de5;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            font-weight: 500;
+            color: #5a2b9e;
+        }
+
+        .philosophy-image-side {
+            flex: 0.8;
+        }
+
+        .secondary-image {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        /* ENGINEERING PROCESS */
+        .workflow-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .workflow-step {
+            flex: 1;
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: #9b5de5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .workflow-step h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .workflow-step p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* HOBBIES */
+        .hobbies-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .hobby-card {
+            flex: 1;
+            background: white;
+            border: 1px solid #eaeaea;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hobby-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .hobby-card h4 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .hobby-card p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 66px;
+        }
+
+        .hobby-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* CONTACT FORM SECTION */
+        .contact-section {
+            background-color: #f7f2fd;
+            padding: 100px 10% 140px 10%; /* 💡 ከታች ለፉተሩ ቦታ እንዲተርፍ ፓዲንግ ጨምሬለታለሁ */
+            text-align: center;
+        }
+
+        .contact-heading {
+            font-size: 45px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .contact-subtext {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 45px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            background: #ffffff;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(155, 93, 229, 0.06);
+            border: 1px solid #eaddf7;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            flex: 1;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8338ec;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid #e5dbf3;
+            background-color: #faf8ff;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #1a1a1a;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #9b5de5;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(155, 93, 229, 0.1);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #9b5de5;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background-color 0.3s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #8338ec;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* FIXED TINY FOOTER (💡 ሁልጊዜ ከታች ስክሪን ላይ እንዲጣበቅ የተደረገ) */
+        .tiny-footer {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 15px 10%;
+            color: #666;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #efe9f7;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-left a, .footer-right a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .footer-left a:hover, .footer-right a:hover {
+            color: #9b5de5;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 20px 5%; }
+            nav ul { gap: 15px; }
+            .hero-container, .cards-container, .workflow-container, .hobbies-container, .philosophy-container, .form-row {
+                flex-direction: column;
+            }
+            .hero-text-side { padding-left: 0; margin-top: 40px; text-align: center; }
+            .social-links { justify-content: center; }
+            .section-padding { padding: 60px 5%; }
+            .secondary-image { height: 350px; }
+            .form-container { padding: 30px 20px; }
+            .tiny-footer {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+                padding: 10px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Tesfa Alemnew</div>
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#philosophy">Philosophy</a></li>
+                <li><a href="#workflow">Workflow</a></li>
+                <li><a href="#hobbies">Hobbies</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-container">
+        <div class="hero-image-side">
+            <img src="Tesfa1.png" alt="Tesfa Alemnew" class="main-image">
+        </div>
+        <div class="hero-text-side">
+            <h1 class="greeting">Hello!</h1>
+            <p class="intro-text">
+                I'm <strong>Tesfa Alemnew</strong>. A Full Stack Web Developer specialized in crafting seamless digital structures and beautiful web systems.
+            </p>
+            <div class="social-links">
+                <a href="https://t.me/HopeSelam1027" target="_blank" class="btn">Telegram</a>
+                <a href="https://github.com/tesfa434" target="_blank" class="btn-outline">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="section-title-wrap">
+            <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-content">
+            <p>I am an ambitious Full Stack Developer with a passion for designing scalable back-end solutions and responsive user interfaces. I bridge the gap between creative visual layouts and solid software architecture to deliver complete digital products.</p>
+        </div>
+    </section>
+
+    <section id="expertise" class="section-padding grid-section">
+        <div class="section-title-wrap">
+            <h2 class="section-title">Technical Expertise</h2>
+        </div>
+        <div class="cards-container">
+            <div class="light-card">
+                <h3>💻 Interactive Interfaces</h3>
+                <p>Engineering clean, state-driven front-end client systems with modern web standards and smooth interactivity.</p>
+                <div class="tags">
+                    <span class="tag">React</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Vite</span>
+                </div>
+            </div>
+            <div class="light-card">
+                <h3>💾 Systems & Architecture</h3>
+                <p>Constructing reliable server logic, handling relational operations, and establishing safe API communications.</p>
+                <div class="tags">
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Python</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy" class="section-padding" style="background-color: #fbf9ff;">
+        <div class="section-title-wrap">
+            <h2 class="section-title">Life & Philosophy</h2>
+        </div>
+        <div class="philosophy-container">
+            <div class="philosophy-text">
+                <p>Beyond writing logic and configuring database setups, I believe that building great software requires an artistic eye and a disciplined mind. Technology is not just about writing syntax—it is about designing structures that elevate human experience and make daily routines seamless.</p>
+                <p>Balancing computational strictness with creative freedom allows me to approach problems with an open mind, turning complicated requirements into direct, beautiful digital architectures.</p>
+                <div class="quote-box">
+                    "Clean code is not just written; it is carefully designed with patience, clarity, and creative execution."
+                </div>
+            </div>
+            <div class="philosophy-image-side">
+                <img src="Tesfa2.png" alt="Tesfa's Creative Perspective" class="secondary-image">
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" class="section-padding">
+        <div class="section-title-wrap">
+            <h2 class="section-title">Engineering Process</h2>
+        </div>
+        <div class="workflow-container">
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <h4>Blueprint & Specs</h4>
+                <p>Mapping application architecture, modeling user database schema, and standardizing data flows.</p>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <h4>Implementation</h4>
+                <p>Writing clean backend logic and building modular, reusable component ecosystems.</p>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <h4>Testing & Launch</h4>
+                <p>Validating API endpoints, evaluating edge cases, and pushing production-ready bundles to hosting platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hobbies" class="section-padding">
+        <div class="section-title-wrap">
+            <h2 class="section-title">Personal Pursuits</h2>
+        </div>
+        <div class="hobbies-container">
+            <div class="hobby-card">
+                <div>
+                    <div class="hobby-icon">📘</div>
+                    <h4>Tech Exploration</h4>
+                    <p>Diving into engineering documentation, articles, and learning open-source frameworks.</p>
+                </div>
+                <img src="Tech.jpg" alt="Tech Exploration" class="hobby-img">
+            </div>
+            <div class="hobby-card">
+                <div>
+                    <div class="hobby-icon">💻</div>
+                    <h4>Creative Coding</h4>
+                    <p>Building experimental design systems and small helper applications outside regular hours.</p>
+                </div>
+                <img src="coding.jpg" alt="Creative Coding" class="hobby-img">
+            </div>
+            <div class="hobby-card">
+                <div>
+                    <div class="hobby-icon">🎧</div>
+                    <h4>Deep Focus Beats</h4>
+                    <p>Tuning into progressive soundscapes to maximize production and structural code quality.</p>
+                </div>
+                <img src="music.jpg" alt="Deep Focus Beats" class="hobby-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2 class="contact-heading">Get in touch</h2>
+        <p class="contact-subtext">Have a project in mind, or just want to say hi? Drop me a message and I'll get back to you.</p>
+        
+        <div class="form-container">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="Tesfa Alemnew" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Selamselamalemnew@gmail.com" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Tell me what you're working on..." required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Send message <span>&gt;</span></button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="tiny-footer">
+        <div class="footer-left">
+            <a href="tel:+251951933270">📞 +251 951 933 270</a>
+        </div>
+        <div class="footer-right">
+            <a href="mailto:Selamselamalemnew@gmail.com">✉️ Selamselamalemnew@gmail.com</a>
+        </div>
+    </footer>
+
+</body>
+</html>
